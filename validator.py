@@ -1120,6 +1120,14 @@ def validate_product(df, cedant: str, department: str, biz_type: str, reins_type
     # ==========================
     CEDANT_REF_COL = "Cedant"   # ← sesuaikan dengan nama kolom cedant di file acuan
 
+    # Cedant "BUMIPUTERA SYARIAH" di PML harus dicocokkan dengan "BUMIPUTERA SYARIAH 1912" di file acuan
+    if cedant == "BUMIPUTERA SYARIAH":
+        cedant = "BUMIPUTERA SYARIAH 1912"
+
+    else:
+        cedant = cedant
+
+
     if CEDANT_REF_COL not in product_df.columns:
         errors.append(f"Kolom '{CEDANT_REF_COL}' tidak ditemukan di file product")
         return errors
