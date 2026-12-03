@@ -1122,7 +1122,7 @@ def validate_product(df, cedant: str, department: str, biz_type: str, reins_type
 
     # Cedant "BUMIPUTERA SYARIAH" di PML harus dicocokkan dengan "BUMIPUTERA SYARIAH 1912" di file acuan
     if cedant == "BUMIPUTERA SYARIAH":
-        cedant = "BUMIPUTERA SYARIAH 1912"
+        cedant = "BUMIPUTERA 1912 SYARIAH"
 
     else:
         cedant = cedant
