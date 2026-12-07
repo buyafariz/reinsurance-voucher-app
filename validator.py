@@ -1127,6 +1127,9 @@ def validate_product(df, cedant: str, department: str, biz_type: str, reins_type
     elif cedant == "PT ASURANSI JIWA SYARIAH BUMIPUTERA":
         cedant = "PT. ASURANSI JIWA SYARIAH BUMIPUTERA"
 
+    elif cedant == "SINARMAS SYARIAH":
+        cedant = "SINARMAS MSIG LIFE SYARIAH"
+
     else:
         cedant = cedant
 
