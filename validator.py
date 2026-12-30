@@ -69,6 +69,7 @@ REQUIRED_COLUMNS_OUTWARD = [
     "medical",
     "ced product code",
     "ced coverage code",
+    "life risk detail",
     "ccy code",
     "sum insured",
     "sum at risk",
@@ -76,6 +77,7 @@ REQUIRED_COLUMNS_OUTWARD = [
     "reins sum at risk",
     "retro sum insured",
     "retro sum at risk",
+    "inw pay period type",
     "out pay period type",
     "retro total premium",
     "retro total comm",
@@ -142,6 +144,7 @@ REQUIRED_COLUMNS_CLAIM_OUTWARD = [
     "gender",
     "ced product code",
     "ced coverage code",
+    "life risk detail",
     "cob detail",
     "issue date",
     "term year",
@@ -161,7 +164,8 @@ REQUIRED_COLUMNS_CLAIM_OUTWARD = [
     "reinsurer name",
     "voucher id",
     "voucher desc",
-    "method of payment"
+    "method of payment",
+    "inw pay period type",
 ]
 
 # Admin
@@ -1077,6 +1081,20 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
             invalid_method_of_payment = set(method_of_payment_series[method_of_payment_series != ""].unique()) - allowed_method_of_payment
             if invalid_method_of_payment:
                 errors.append(f"Method of Payment harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_method_of_payment))}")
+
+            # Inw Pay Period Type
+            inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
+            if (inw_pay_period_series == "").any():
+                errors.append("Inw Pay Period Type tidak boleh kosong")
+            allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+            invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
+            if invalid_inw_pay_period:
+                errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
+
+            # Life Risk Detail
+            risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
+            if (risk_detail_series == "").any():
+                errors.append("Life Risk Detail tidak boleh kosong")
 
     return errors
 
