@@ -283,6 +283,23 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
 
     errors = []
 
+    def check_column(col: str, label: str, allowed: set | None = None):
+        if col not in df.columns:
+            errors.append(f"Tambahkan kolom {label}")
+            return
+
+        series = df[col].fillna("").astype(str).str.strip()
+        if (series == "").any():
+            errors.append(f"{label} tidak boleh kosong")
+
+        if allowed:
+            invalid = set(series[series != ""].unique()) - allowed
+            if invalid:
+                errors.append(
+                    f"{label} harus bernilai salah satu dari: {', '.join(sorted(allowed))} "
+                    f"(ditemukan: {', '.join(sorted(invalid))})"
+                )
+
     # =========================
     # NORMALISASI KOLOM
     # =========================
@@ -981,32 +998,44 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                     errors.append(f"KOB Code harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_kob))}")
 
             # Ced Book Year
-            cby_series = (df["ced book year"].fillna("").astype(str).str.strip())
-            if (cby_series == "").any():
-                errors.append("Ced Book Year tidak boleh kosong")
+            if "ced book year" not in df.columns:
+                errors.append("Tambahkan kolom Ced Book Year")
+            else:
+                cby_series = (df["ced book year"].fillna("").astype(str).str.strip())
+                if (cby_series == "").any():
+                    errors.append("Ced Book Year tidak boleh kosong")
 
             # Ced Book Month
-            cbm_series = (df["ced book month"].fillna("").astype(str).str.strip())
-            if (cbm_series == "").any():
-                errors.append("Ced Book Month tidak boleh kosong")
+            if "ced book month" not in df.columns:
+                errors.append("Tambahkan kolom Ced Book Month")
+            else:
+                cbm_series = (df["ced book month"].fillna("").astype(str).str.strip())
+                if (cbm_series == "").any():
+                    errors.append("Ced Book Month tidak boleh kosong")
 
             # Inw Pay Period Type
-            inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
-            if (inw_pay_period_series == "").any():
-                errors.append("Inw Pay Period Type tidak boleh kosong")
-            allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly", "Single Premium"}
-            invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
-            if invalid_inw_pay_period:
-                errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
-            
+            if "inw pay period type" not in df.columns:
+                errors.append("Tambahkan kolom Inw Pay Period Type")
+            else:
+                inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
+                if (inw_pay_period_series == "").any():
+                    errors.append("Inw Pay Period Type tidak boleh kosong")
+                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly", "Single Premium"}
+                invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
+                if invalid_inw_pay_period:
+                    errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
+
             # Out Pay Period Type
-            out_pay_period_series = (df["out pay period type"].fillna("").astype(str).str.strip())
-            if (out_pay_period_series == "").any():
-                errors.append("Out Pay Period Type tidak boleh kosong")
-            allowed_out_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
-            invalid_out_pay_period = set(out_pay_period_series[out_pay_period_series != ""].unique()) - allowed_out_pay_period
-            if invalid_out_pay_period:
-                errors.append(f"Out Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_out_pay_period))}")
+            if "out pay period type" not in df.columns:
+                errors.append("Tambahkan kolom Out Pay Period Type")
+            else:
+                out_pay_period_series = (df["out pay period type"].fillna("").astype(str).str.strip())
+                if (out_pay_period_series == "").any():
+                    errors.append("Out Pay Period Type tidak boleh kosong")
+                allowed_out_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                invalid_out_pay_period = set(out_pay_period_series[out_pay_period_series != ""].unique()) - allowed_out_pay_period
+                if invalid_out_pay_period:
+                    errors.append(f"Out Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_out_pay_period))}")
 
             # COB
             if "cob" not in df.columns:
@@ -1021,9 +1050,12 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                     errors.append(f"COB harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_cob))}")
 
             # Life Risk Detail
-            risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
-            if (risk_detail_series == "").any():
-                errors.append("Life Risk Detail tidak boleh kosong")
+            if "life risk detail" not in df.columns:
+                errors.append("Tambahkan kolom Life Risk Detail")
+            else:
+                risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
+                if (risk_detail_series == "").any():
+                    errors.append("Life Risk Detail tidak boleh kosong")
 
                          
         elif department in "CLAIM":
@@ -1064,38 +1096,53 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                     errors.append(f"KOB Code harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_kob))}")
 
             # Ced Book Year
-            cby_series = (df["ced book year"].fillna("").astype(str).str.strip())
-            if (cby_series == "").any():
-                errors.append("Ced Book Year tidak boleh kosong")
+            if "ced book year" not in df.columns:
+                errors.append("Tambahkan kolom Ced Book Year")
+            else:
+                cby_series = (df["ced book year"].fillna("").astype(str).str.strip())
+                if (cby_series == "").any():
+                    errors.append("Ced Book Year tidak boleh kosong")
 
             # Ced Book Month
-            cbm_series = (df["ced book month"].fillna("").astype(str).str.strip())
-            if (cbm_series == "").any():
-                errors.append("Ced Book Month tidak boleh kosong")
+            if "ced book month" not in df.columns:
+                errors.append("Tambahkan kolom Ced Book Month")
+            else:
+                cbm_series = (df["ced book month"].fillna("").astype(str).str.strip())
+                if (cbm_series == "").any():
+                    errors.append("Ced Book Month tidak boleh kosong")
 
             # Method of Payment
-            method_of_payment_series = (df["method of payment"].fillna("").astype(str).str.strip())
-            if (method_of_payment_series == "").any():
-                errors.append("Method of Payment tidak boleh kosong")
-            allowed_method_of_payment = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
-            invalid_method_of_payment = set(method_of_payment_series[method_of_payment_series != ""].unique()) - allowed_method_of_payment
-            if invalid_method_of_payment:
-                errors.append(f"Method of Payment harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_method_of_payment))}")
+            if "method of payment" not in df.columns:
+                errors.append("Tambahkan kolom Method of Payment")
+            else:
+                method_of_payment_series = (df["method of payment"].fillna("").astype(str).str.strip())
+                if (method_of_payment_series == "").any():
+                    errors.append("Method of Payment tidak boleh kosong")
+                allowed_method_of_payment = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                invalid_method_of_payment = set(method_of_payment_series[method_of_payment_series != ""].unique()) - allowed_method_of_payment
+                if invalid_method_of_payment:
+                    errors.append(f"Method of Payment harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_method_of_payment))}")
 
             # Inw Pay Period Type
-            inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
-            if (inw_pay_period_series == "").any():
-                errors.append("Inw Pay Period Type tidak boleh kosong")
-            allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
-            invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
-            if invalid_inw_pay_period:
-                errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
+            if "inw pay period type" not in df.columns:
+                errors.append("Tambahkan kolom Inw Pay Period Type")
+            else:
+                inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
+                if (inw_pay_period_series == "").any():
+                    errors.append("Inw Pay Period Type tidak boleh kosong")
+                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
+                if invalid_inw_pay_period:
+                    errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
 
             # Life Risk Detail
-            risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
-            if (risk_detail_series == "").any():
-                errors.append("Life Risk Detail tidak boleh kosong")
-
+            if "life risk detail" not in df.columns:
+                errors.append("Tambahkan kolom Life Risk Detail")
+            else:
+                risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
+                if (risk_detail_series == "").any():
+                    errors.append("Life Risk Detail tidak boleh kosong")
+                    
     return errors
 
 
