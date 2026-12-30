@@ -883,7 +883,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 pay_period_series = (df["pay period type"].fillna("").astype(str).str.strip())
                 if (pay_period_series == "").any():
                     errors.append("Pay Period Type tidak boleh kosong")
-                allowed_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly", "Single Premium"}
+                allowed_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually", "Single Premium"}
                 invalid_pay_period = set(pay_period_series[pay_period_series != ""].unique()) - allowed_pay_period
                 if invalid_pay_period:
                     errors.append(f"Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_pay_period))}")
@@ -937,7 +937,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 pay_period_series = (df["payperiodtype"].fillna("").astype(str).str.strip())
                 if (pay_period_series == "").any():
                     errors.append("PayPeriodType tidak boleh kosong")
-                allowed_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly", "Single Premium"}
+                allowed_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually", "Single Premium"}
                 invalid_pay_period = set(pay_period_series[pay_period_series != ""].unique()) - allowed_pay_period
                 if invalid_pay_period:
                     errors.append(f"PayPeriodType harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_pay_period))}")
@@ -1020,7 +1020,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
                 if (inw_pay_period_series == "").any():
                     errors.append("Inw Pay Period Type tidak boleh kosong")
-                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly", "Single Premium"}
+                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually", "Single Premium"}
                 invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
                 if invalid_inw_pay_period:
                     errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
@@ -1032,7 +1032,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 out_pay_period_series = (df["out pay period type"].fillna("").astype(str).str.strip())
                 if (out_pay_period_series == "").any():
                     errors.append("Out Pay Period Type tidak boleh kosong")
-                allowed_out_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                allowed_out_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually", "Single Premium"}
                 invalid_out_pay_period = set(out_pay_period_series[out_pay_period_series != ""].unique()) - allowed_out_pay_period
                 if invalid_out_pay_period:
                     errors.append(f"Out Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_out_pay_period))}")
@@ -1118,7 +1118,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 method_of_payment_series = (df["method of payment"].fillna("").astype(str).str.strip())
                 if (method_of_payment_series == "").any():
                     errors.append("Method of Payment tidak boleh kosong")
-                allowed_method_of_payment = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                allowed_method_of_payment = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually"}
                 invalid_method_of_payment = set(method_of_payment_series[method_of_payment_series != ""].unique()) - allowed_method_of_payment
                 if invalid_method_of_payment:
                     errors.append(f"Method of Payment harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_method_of_payment))}")
@@ -1130,7 +1130,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 inw_pay_period_series = (df["inw pay period type"].fillna("").astype(str).str.strip())
                 if (inw_pay_period_series == "").any():
                     errors.append("Inw Pay Period Type tidak boleh kosong")
-                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly"}
+                allowed_inw_pay_period = {"Monthly", "Quarterly", "Half Yearly", "Yearly/Annually"}
                 invalid_inw_pay_period = set(inw_pay_period_series[inw_pay_period_series != ""].unique()) - allowed_inw_pay_period
                 if invalid_inw_pay_period:
                     errors.append(f"Inw Pay Period Type harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_inw_pay_period))}")
