@@ -891,6 +891,7 @@ with tab_upload:
             "Ced Product Code",
             "Ced Coverage Code",
             "Ced Risk Code",
+            "Life Risk Detail",
             "COB Detail",
             "Issue Date",
             "Term Year",
@@ -912,6 +913,7 @@ with tab_upload:
             "Voucher ID",
             "Out Voucher ID",
             "Voucher Desc"
+            "Inw Pay Period Type",
         ]
 
         LOG_COLUMNS_OUTWARD = [
@@ -2068,6 +2070,7 @@ with tab_split:
             "Ced Product Code",
             "Ced Coverage Code",
             "Ced Risk Code",
+            "Life Risk Detail",
             "COB Detail",
             "Issue Date",
             "Term Year",
@@ -2089,6 +2092,7 @@ with tab_split:
             "Voucher ID",
             "Out Voucher ID",
             "Voucher Desc"
+            "Inw Pay Period Type",
         ]
 
         LOG_COLUMNS_OUTWARD = [
@@ -2766,6 +2770,7 @@ with tab_calc:
         "Ced Product Code",
         "Ced Coverage Code",
         "Ced Risk Code",
+        "Life Risk Detail",
         "COB Detail",
         "Issue Date",
         "Term Year",
@@ -2786,7 +2791,8 @@ with tab_calc:
         "Reinsurer Name",
         "Voucher ID",
         "Out Voucher ID",
-        "Voucher Desc"
+        "Voucher Desc",
+        "Inw Pay Period Type"
     ]
 
     LOG_COLUMNS_OUTWARD = [
