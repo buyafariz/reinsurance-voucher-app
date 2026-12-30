@@ -1016,6 +1016,11 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 if invalid_cob:
                     errors.append(f"COB harus bernilai salah satu dari: "f"{', '.join(sorted(allowed_cob))}")
 
+            # Life Risk Detail
+            risk_detail_series = (df["life risk detail"].fillna("").astype(str).str.strip())
+            if (risk_detail_series == "").any():
+                errors.append("Life Risk Detail tidak boleh kosong")
+
                          
         elif department in "CLAIM":
             # Retro Type
