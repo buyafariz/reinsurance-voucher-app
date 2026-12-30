@@ -308,7 +308,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
             if missing_cols:
                 errors.append(f"Kolom tidak ditemukan: {sorted(missing_cols)}")
 
-        elif department == "Claim":
+        elif department == "CLAIM":
             missing_cols = set(REQUIRED_COLUMNS_CLAIM_INWARD) - set(df.columns)
             if missing_cols:
                 errors.append(f"Kolom tidak ditemukan: {sorted(missing_cols)}")
@@ -321,7 +321,7 @@ def validate_voucher(df, department: str, biz_type: str, reins_type:str):
                 errors.append(f"Kolom tidak ditemukan: {sorted(missing_cols)}")
 
 
-        elif department == "Claim":
+        elif department == "CLAIM":
             missing_cols = set(REQUIRED_COLUMNS_CLAIM_OUTWARD) - set(df.columns)
             if missing_cols:
                 errors.append(f"Kolom tidak ditemukan: {sorted(missing_cols)}")
